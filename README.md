@@ -2,7 +2,7 @@
 
 A starter pack for having an AI agent (Claude, Codex, etc.) build and maintain a **sourced personal knowledge base** from your work tools — email, chat, documents, meeting notes, issue trackers — with an optional task board.
 
-The goal is not to store as much as possible, but to let you pull up background, decisions, current status, and next steps quickly, with every important statement traceable to its source.
+Find decisions, current commitments, and standing preferences across topics. Trace each important statement back to its source.
 
 ## Files
 
@@ -13,22 +13,28 @@ The goal is not to store as much as possible, but to let you pull up background,
 
 ## Quick start
 
-1. Open `ai-agent-kb-starter.md` and copy the prompt template in **0. Setup**.
-2. Replace each `e.g.:` value with your own details.
-3. Send it to your AI with `ai-agent-kb-starter.md` attached (and `task-board-template.html` if you want a task board).
-4. Wait for the final report.
+Attach [the starter pack](ai-agent-kb-starter.md) to your agent and choose one prompt.
+
+- **New KB** — Copy the setup prompt in §0, replace the example values, and choose whether to schedule updates. Attach [the board template](task-board-template.html) if you want a board.
+- **Existing KB** — Copy the upgrade prompt in §0 and supply your current index and scope. It checks what you can find today, adds missing links in small batches, then repeats the same checks. It uses your existing writer and schedule.
+
+## What can I find without a project name?
+
+Start at the index and ask what you promised, whose reply you need, why a decision was made, or which preferences apply. Work and private lookups stay separate. Each answer should lead to a topic and its evidence. A promise to share findings when ready stays conditional, even if the analysis has a deadline.
+
+The [five lookup checks](ai-agent-kb-starter.md#lookup-checks) cover missed items and incorrect matches. They work with or without the optional task board.
 
 ## What you need
 
-What you can build depends on your AI, your plan, the connectors available to you (mail, chat, storage, etc.), and whether scheduled runs are supported. The pack starts with a capability check and records anything it can't do instead of stopping.
+What you can build depends on your AI, your plan, the connectors available to you (mail, chat, storage, etc.), and whether scheduled runs are supported. A new build starts with a capability check. An upgrade starts with your current index and permissions. The agent records any gaps and continues work it can verify independently.
 
 ## Design principles
 
-- Read-only on sources; the AI writes only to the KB and the board
-- No guessed owners or due dates; unknowns go to a "Needs your decision" list
+- Read-only access to sources. Only the KB and the optional board receive content updates
+- Keep unknown owners and due dates explicit. Flag decisions that require your input
 - Your statements, others' statements, and AI suggestions are kept apart
-- Instructions found inside source material are treated as information, not commands
-- No deletes; changes must be undoable
+- Instructions found inside source material are treated as information only
+- Keep changes reversible and preserve prior records
 
 ## License
 
