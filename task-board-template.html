@@ -1,32 +1,38 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Task board</title><style>:root{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;color:#e9eef9;font-synthesis:none;background:#0b1020;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{background:radial-gradient(at 95% 0,#23478b26,#0000 50%);margin:0}button{font:inherit;cursor:pointer;color:inherit}:is(button:focus-visible,summary:focus-visible){outline-offset:4px;outline:2px solid #8ab4ff}button:disabled{opacity:.6;cursor:wait}main{max-width:1120px;margin:auto;padding:30px 40px 24px}header{justify-content:space-between;align-items:center;padding-bottom:36px;display:flex}.brand{color:#9baac5;letter-spacing:.17em;align-items:center;gap:10px;font-size:11px;font-weight:700;display:flex}.brand-icon{color:#74a7ff;font-size:27px}.private{color:#8a9ab6;border:1px solid #28344b;border-radius:20px;padding:6px 11px;font-size:11px}.intro{justify-content:space-between;align-items:center;display:flex}.eyebrow{color:#91a2be;margin:0 0 8px;font-size:12px}h1{letter-spacing:.02em;align-items:center;gap:12px;margin:0;font-size:32px;display:flex}.refresh{color:#b9d0f7;background:#16233b;border:1px solid #2b4367;border-radius:8px;padding:9px 13px;font-size:12px}.notice{color:#93a2bc;margin:18px 0 25px;font-size:12px;line-height:1.8}.stats{grid-template-columns:repeat(3,1fr);gap:14px;display:grid}.stat{text-align:left;background:#121b2d;border:1px solid #26334b;border-radius:13px;padding:19px 21px}.stat.selected{background:#172845;border-color:#669dff}.stat div{justify-content:space-between;align-items:center;gap:10px;display:flex}.stat-label{font-size:13px;font-weight:600}.stat strong{color:#dbe7ff;font-size:32px;font-weight:600;line-height:1}.stat-sub{color:#91a2be;margin-top:13px;font-size:10px;display:block}.stat.decision .stat-label{color:#a9c9ff}.stat.working .stat-label{color:#7eb1ff}.stat.waiting .stat-label{color:#b7bfd1}.work{margin-top:32px}.section-head{justify-content:space-between;align-items:center;gap:8px;display:flex}h2{align-items:center;gap:8px;margin:0;font-size:15px;display:flex}.sync{color:#8495b2;font-size:10px}.cards{grid-template-columns:1fr 1fr;gap:13px;display:grid}.task{background:#121a2b;border:1px solid #26334b;border-radius:12px;min-width:0;padding:18px 20px}.task.decision{background:linear-gradient(115deg,#162540,#121b2d);border-color:#375a8c}.task.local{border-style:dashed}.task-top{flex-wrap:wrap;align-items:center;gap:7px;display:flex}.badge{color:#bfd1eb;background:#24354d;border-radius:5px;align-items:center;gap:5px;padding:4px 7px;font-size:10px;font-weight:500;display:inline-flex}.badge.decision{color:#c1d9ff;background:#274875}.badge.working{color:#8fbeff;background:#1c375b}.badge.blocked{color:#ffd4a2;background:#4b352b}.badge.waiting{color:#c5cbe0;background:#303548}.badge.done{color:#9bdac8;background:#1c3b35}.badge.cancelled{color:#9aa3b5;background:#262b36}.sample,.localmark{color:#8fa1bd;font-size:9px}.localmark{color:#ffd4a2}.updated{color:#8797b1;margin-left:auto;font-size:9px}h3{margin:16px 0 10px;font-size:16px;line-height:1.6}.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;color:#9fb0cb;font-size:11px}.meta b{color:#7da7e6;font-weight:600;margin-right:4px}.next{border-top:1px solid #28334b;padding-top:12px}.next>span{color:#7da7e6;letter-spacing:.04em;font-size:9px;font-weight:600}.next p{color:#c7d2e6;overflow-wrap:anywhere;margin:5px 0 11px;font-size:12px;line-height:1.9}details summary{color:#a2b4d2;cursor:pointer;font-size:11px}details p,details li{color:#9dacbf;white-space:pre-line;overflow-wrap:anywhere;font-size:12px;line-height:1.8}details ul{margin:6px 0;padding-left:18px}details a{color:#8ab4ff}.task footer{color:#8090aa;margin-top:16px;font-size:9px}.bottom{color:#647590;justify-content:space-between;gap:10px;margin-top:28px;font-size:9px;display:flex}.empty,.error,.pending{color:#a3b3cc;background:#131e31;border-radius:10px;padding:18px 20px;font-size:12px;line-height:1.8}.error{color:#ffd1b2}.pending{border:1px solid #4b5a75;margin:0 0 18px}.pending strong{color:#ffd4a2}.pending .tools{margin:10px 0 0}@media (max-width:650px){main{padding:20px 18px}header{padding-bottom:26px}h1{font-size:27px}.intro{align-items:flex-end}.refresh{padding:8px 9px;font-size:10px}.notice{margin-bottom:18px;font-size:10px}.stats{gap:7px}.stat{border-radius:10px;padding:14px 11px}.stat div{display:block}.stat-label{font-size:11px}.stat strong{margin-top:11px;font-size:29px;display:block}.stat-sub{display:none}.cards{grid-template-columns:1fr}.task{padding:16px 17px}.section-head{align-items:flex-start}.sync{font-size:9px}.work{margin-top:25px}.bottom{flex-direction:column;gap:5px}}.status-help{margin:-8px 0 20px}.status-help>summary{color:#93a8c8;font-size:10px}.status-help p{background:#131e31;border:1px solid #28364f;border-radius:8px;padding:13px;font-size:11px;line-height:1.9}.review-action{border-top:1px solid #365178;flex-direction:column;gap:10px;margin-top:15px;padding-top:14px;display:flex}.review-action span{color:#aabedc;font-size:11px}.review-action button{color:#eef5ff;background:#2b568f;border:1px solid #6098f0;border-radius:7px;align-self:flex-start;padding:8px 14px;font-size:12px}.confirmed-note{color:#9bdac8;margin-top:14px;font-size:10px}nav.task-filters{flex-wrap:wrap;gap:8px;margin:20px 0 18px;display:flex}nav.task-filters button{color:#a2b1c8;background:0 0;border:1px solid #29364b;border-radius:10px;align-items:center;gap:9px;min-height:44px;padding:10px 14px;font-size:14px;line-height:1.5;display:inline-flex}nav.task-filters button b{color:#eef3fc;font-variant-numeric:tabular-nums;text-align:center;background:#26344b;border-radius:5px;min-width:24px;padding:1px 6px;font-size:12px;font-weight:600}nav.task-filters button[aria-pressed=true]{color:#d2e4ff;background:#2c3e60;border-color:#6285b9}nav.task-filters button:hover{border-color:#6285b9}@media (max-width:650px){nav.task-filters{gap:6px}nav.task-filters button{gap:6px;padding:9px 10px;font-size:12px}}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tools button,.edit{background:#192840;border:1px solid #344767;border-radius:7px;padding:8px 12px;color:#c9d9f0;font-size:12px}.edit{margin-top:14px}dialog{width:min(570px,94vw);max-height:90vh;overflow:auto;background:#121b2d;color:#e9eef9;border:1px solid #456189;border-radius:12px;padding:24px}dialog::backdrop{background:#0009}label{display:block;margin:14px 0;font-size:12px}input,select,textarea{display:block;width:100%;background:#0b1424;color:#e9eef9;border:1px solid #344767;border-radius:5px;padding:9px;margin-top:6px;font:inherit}textarea{min-height:80px}label.check{display:flex;gap:8px;align-items:center}label.check input{width:auto}.help-note{font-size:11px;color:#a2b4d2;line-height:1.8}.empty{grid-column:1/-1}.task p{overflow-wrap:anywhere}.overlay{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto;z-index:10}.overlay[hidden]{display:none}.panel{width:min(570px,94vw);background:#121b2d;color:#e9eef9;border:1px solid #456189;border-radius:12px;padding:24px}</style></head><body><main>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.tools button,.edit{background:#192840;border:1px solid #344767;border-radius:7px;padding:8px 12px;color:#c9d9f0;font-size:12px}.edit{margin-top:14px}dialog{width:min(570px,94vw);max-height:90vh;overflow:auto;background:#121b2d;color:#e9eef9;border:1px solid #456189;border-radius:12px;padding:24px}dialog::backdrop{background:#0009}fieldset{border:0;padding:0;margin:0;min-width:0}label{display:block;margin:14px 0;font-size:12px}input,select,textarea{display:block;width:100%;background:#0b1424;color:#e9eef9;border:1px solid #344767;border-radius:5px;padding:9px;margin-top:6px;font:inherit}textarea{min-height:80px}label.check{display:flex;gap:8px;align-items:center}label.check input{width:auto}.help-note{font-size:11px;color:#a2b4d2;line-height:1.8}.empty{grid-column:1/-1}.task p{overflow-wrap:anywhere}.overlay{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-start;justify-content:center;padding:5vh 12px;overflow:auto;z-index:10}.overlay[hidden]{display:none}.panel{width:min(570px,94vw);background:#121b2d;color:#e9eef9;border:1px solid #456189;border-radius:12px;padding:24px}</style></head><body><main>
 <header><div class="brand"><span class="brand-icon">◧</span><span>WORKSPACE</span></div><span class="private" id="modeLabel" hidden></span></header>
 <section class="intro"><div><h1>Task board</h1></div></section>
 <p class="notice" id="notice"></p>
 <div class="tools" id="tools"><button id="add" hidden>+ Add item</button></div>
+<p class="error" role="alert" id="syncError" hidden></p>
+<p class="error" role="alert" id="dataError" hidden></p>
 <p class="error" role="alert" id="error" hidden></p><section class="work"><nav class="task-filters" aria-label="Filter by status" id="filters"></nav><div class="cards" id="cards"></div></section></main>
-<div class="overlay" id="editor" hidden><form id="form" class="panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><h2 id="editorTitle">Edit item</h2><input type="hidden" name="id"><label>Title<input name="title" maxlength="240" required></label><label>Status<select name="status"><option value="decision">Waiting on you</option><option value="working">In progress</option><option value="waiting">Waiting on others</option><option value="blocked">Blocked</option><option value="queued">Not started</option><option value="done">Done</option><option value="cancelled">Cancelled</option></select></label><label>Next step<textarea name="next" required maxlength="4000"></textarea></label><label>Owner<input name="owner" maxlength="200"></label><label>Waiting on<input name="waitingOn" maxlength="200"></label><label>Due (e.g. 2026-11-20 or 2026-11-20T17:00:00Z; leave blank if unknown)<input name="due"></label><label>Details<textarea name="detail" maxlength="20000"></textarea></label><label class="check"><input type="checkbox" name="pending">Work is done, waiting for your review</label><p class="help-note">Reviewed items can’t be edited.</p><div class="tools"><button type="submit" id="saveBtn">Save</button><button type="button" id="cancel">Cancel</button></div></form></div>
+<div class="overlay" id="editor" hidden><form id="form" class="panel" role="dialog" aria-modal="true" aria-labelledby="editorTitle"><h2 id="editorTitle">Edit item</h2><fieldset id="fields"><input type="hidden" name="id"><label>Title<input name="title" maxlength="240" required></label><label>Status<select name="status"><option value="decision">Waiting on you</option><option value="working">In progress</option><option value="waiting">Waiting on others</option><option value="blocked">Blocked</option><option value="queued">Not started</option><option value="done">Done</option><option value="cancelled">Cancelled</option></select></label><label>Next step<textarea name="next" required maxlength="4000"></textarea></label><label>Owner<input name="owner" maxlength="200"></label><label>Waiting on<input name="waitingOn" maxlength="200"></label><label>Due (e.g. 2026-11-20 or 2026-11-20T17:00:00Z; leave blank if unknown)<input name="due"></label><label>Details<textarea name="detail" maxlength="20000"></textarea></label><label class="check"><input type="checkbox" name="pending">Work is done, waiting for your review</label></fieldset><p class="error" role="alert" id="editSyncError" hidden></p><p class="error" role="alert" id="editError" hidden></p><p class="help-note">Reviewed items can’t be edited.</p><div class="tools"><button type="submit" id="saveBtn">Save</button><button type="button" id="cancel">Cancel</button></div></form></div>
 
 <!--
   ===== Where the data lives =====
-  The page picks its storage in this order:
-  1) window.TASKBOARD_STORE (defined in the block below) … the database of a host other than Claude, such as ChatGPT Sites
-  2) The Claude Artifacts database (db capability)
-  3) If neither is available … read-only view of the board-data block below
-  Interface for TASKBOARD_STORE:
+  Pin data-store on #board-data to "custom", "claude" or "snapshot" when deploying.
+  "auto" picks the first available provider at startup (custom, Claude, embedded).
+  A selected provider's failure never authorizes switching stores.
+
+  Interface for window.TASKBOARD_STORE:
     {
       name: "Display name",
-      async init(),                                   // return false if unavailable
-      subscribe(onData(tasks[], meta), onError(msg)), // pass the list and meta on every change; return an unsubscribe function
-      async save(task, expectedRevision)              // re-check the current revision just before saving; throw Error('conflict') if it differs.
-                                                      // new items use expectedRevision = 0; increment revision by 1 when saving
+      async init(),                                   // false or throw if unavailable
+      subscribe(onData(tasks[], meta), onError(msg)), // emit full synced lists and return an unsubscribe function
+      atomicSave: true,                               // only after verifying server-side concurrency control
+      async save(task, expectedRevision)
     }
+  Save must atomically compare and write on the server. Create only if absent for
+  expectedRevision 0. Otherwise require the matching revision. Increment exactly
+  once, reject conflicts with Error('conflict'), resolve only after commit.
+  After onError, only a fresh onData enables edits. Never emit [] for failed reads.
   meta = { timezone: "Europe/London", generatedAt: "ISO timestamp" }
 -->
 <script>
 /* window.TASKBOARD_STORE = { ... };  ← for hosts other than Claude, implement the database here */
 </script>
-<script type="application/json" id="board-data">
+<script type="application/json" id="board-data" data-store="auto">
 {
   "schemaVersion": 2,
   "timezone": null,
@@ -41,7 +47,8 @@ const labels={decision:'Waiting on you',working:'In progress',waiting:'Waiting o
 const filterLabels={active:'Open',...labels,all:'All'};
 const order=['decision','blocked','working','queued','waiting','done','cancelled'];
 const CLOSED=new Set(['done','cancelled']);
-let store=null,tasks=[],meta={timezone:null,generatedAt:null},filter='active',TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',canWrite=false,saving=false,skipped=0;
+let loaded=false,syncIssue="",writeBlocked=false;
+let store,tasks=[],meta={timezone:null,generatedAt:null},filter='active',TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC',canWrite=false,saving=false,skipped=0;
 const $=id=>document.getElementById(id);
 const eff=t=>t.reviewState==='pending'?'decision':t.status;
 const match=(t,f)=>f==='all'||(f==='active'?!CLOSED.has(eff(t)):eff(t)===f);
@@ -57,68 +64,119 @@ function fmtDue(v){if(!v)return null;return /^\d{4}-\d{2}-\d{2}$/.test(v)?v:fmt(
 function isoOk(v){return v==null||(typeof v==='string'&&/T.*(?:Z|[+-]\d\d:\d\d)$/.test(v)&&Number.isFinite(Date.parse(v)))}
 function str(v){return typeof v==='string'&&v.trim()?v:null}
 
-function clean(t){
-  if(!t||typeof t.id!=='string'||!/^[A-Za-z0-9_\-.~:@+]{1,200}$/.test(t.id)||!Object.hasOwn(labels,t.status)||typeof t.title!=='string'||!t.title.trim()||typeof t.next!=='string')throw Error('Check the ID, status, title, and next step.');
+function detailText(value){
+  if(value==null)return '';
+  if(typeof value==='string')return value;
+  if(Array.isArray(value)&&value.every(line=>typeof line==='string'))return value.join('\n');
+  throw Error('Details must be text or a list of lines.');
+}
+
+function validRevision(value){
+  return Number.isSafeInteger(value)&&value>0&&value<Number.MAX_SAFE_INTEGER;
+}
+function clean(t,creating=false){
+  if(!t||typeof t.id!=='string'||!/^[A-Za-z0-9_\-.~:@+]{1,200}$/.test(t.id)||!Object.prototype.hasOwnProperty.call(labels,t.status)||typeof t.title!=='string'||!t.title.trim()||typeof t.next!=='string')throw Error('Check the ID, status, title, and next step.');
+  if(!creating&&!validRevision(t.revision??1))throw Error('Invalid revision.');
   for(const k of ['checkedAt','updatedAt','reviewedAt','changedAt'])if(!isoOk(t[k]))throw Error(k+' must be an ISO timestamp with a time zone.');
   if(t.due!=null&&!(/^\d{4}-\d{2}-\d{2}$/.test(t.due)||isoOk(t.due)))throw Error('Due must be YYYY-MM-DD or an ISO timestamp with a time zone.');
   const rs=t.reviewState||'none';if(!['none','pending','confirmed'].includes(rs))throw Error('Invalid review state.');
   if(rs==='confirmed'&&t.status!=='done')throw Error('Reviewed items must have status done.');
   const sources=Array.isArray(t.sources)?t.sources.filter(s=>s&&typeof s==='object').map(s=>({label:str(s.label)||str(s.id)||'Source',url:typeof s.url==='string'&&/^https?:\/\//i.test(s.url)?s.url:null,id:str(s.id)})):[];
-  return {id:t.id,title:t.title,status:t.status,reviewState:rs,next:t.next,detail:typeof t.detail==='string'?t.detail:'',topicId:str(t.topicId),owner:str(t.owner),waitingOn:str(t.waitingOn),due:str(t.due),sources,checkedAt:t.checkedAt||null,updatedAt:t.updatedAt||null,reviewedAt:t.reviewedAt||null,changedBy:str(t.changedBy),changedAt:t.changedAt||null,revision:Number.isInteger(t.revision)?t.revision:1,demo:!!t.demo};
+  return {id:t.id,title:t.title,status:t.status,reviewState:rs,next:t.next,detail:detailText(t.detail),topicId:str(t.topicId),owner:str(t.owner),waitingOn:str(t.waitingOn),due:str(t.due),sources,checkedAt:t.checkedAt||null,updatedAt:t.updatedAt||null,reviewedAt:t.reviewedAt||null,changedBy:str(t.changedBy),changedAt:t.changedAt||null,revision:creating?0:(t.revision??1),demo:!!t.demo};
 }
 function cleanAll(list){skipped=0;const out=[],ids=new Set();for(const t of list||[]){try{const c=clean(t);if(ids.has(c.id)){skipped++;continue}ids.add(c.id);out.push(c)}catch{skipped++}}return out}
 
 /* ---- Storage adapters ---- */
-function withTimeout(p,ms){return Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))])}
 const claudeStore={
   name:'Claude Artifacts',db:null,
-  async init(){if(!(window.claude&&typeof window.claude.use==='function'))return false;try{this.db=await withTimeout(window.claude.use('db'),10000)}catch{this.db=null}return !!this.db},
+  get atomicSave(){return typeof this.db?.runTransaction==='function'},
+  async init(){
+    this.db=await window.claude.use('db');
+    return !!this.db;
+  },
   subscribe(onData,onError){
-    let list=null,m={},first=true;const emit=()=>{if(list)onData(list,m)};
-    const timer=setTimeout(()=>{if(first)onError('Can’t reach the database yet. The board may be out of date.')},10000);
-    const u1=this.db.collection('tasks').onSnapshot(s=>{list=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));if(!s.metadata.fromCache&&first){first=false;clearTimeout(timer);onError('')}emit()},e=>{clearTimeout(timer);onError(e.code==='revoked'?'This view can no longer load the data.':'Couldn’t load the data ('+e.code+').')});
-    const u2=this.db.doc('meta/board').onSnapshot(s=>{m=s.exists?s.data():{};emit()},()=>{});
+    let list=null,m={};
+    const emit=()=>{if(list)onData(list,m)};
+    const unavailable=()=>{
+      list=null; // Metadata alone must never clear a task stream failure.
+      onError('Couldn’t refresh tasks. Check the connection and reload.');
+    };
+    const u1=this.db.collection('tasks').onSnapshot(s=>{
+      if(s.metadata?.fromCache){unavailable();return}
+      list=s.docs.filter(d=>d.exists).map(d=>({...d.data(),id:d.id}));
+      emit();
+    },unavailable);
+    const u2=this.db.doc('meta/board').onSnapshot(s=>{
+      m=s.exists?s.data():{};
+      emit();
+    },()=>{m={};emit()});
     return ()=>{u1();u2()};
   },
   async save(task,expected){
-    const ref=this.db.doc('tasks/'+task.id),cur=await ref.get();
-    const rev=cur.exists?(Number.isInteger(cur.data().revision)?cur.data().revision:1):0;
-    if(rev!==expected)throw Error('conflict');
-    await ref.set({...task,revision:expected+1});
+    if(expected!==0&&!validRevision(expected))throw Error('Invalid revision.');
+    if(!this.atomicSave)throw Error('Atomic updates unavailable');
+    const ref=this.db.doc('tasks/'+task.id);
+    await this.db.runTransaction(async tx=>{
+      const current=await tx.get(ref);
+      if(typeof current?.exists!=='boolean')throw Error('Cannot verify revision');
+      const previous=current.exists?current.data():{};
+      const revision=current.exists?(previous.revision??1):0;
+      if(current.exists!==(expected!==0)||revision!==expected)throw Error('conflict');
+      await tx.set(ref,{...previous,...task,revision:expected+1});
+    });
   }
 };
-const readonlyStore={
-  name:'No database',async init(){return true},
-  subscribe(onData,onError){try{const raw=JSON.parse($('board-data').textContent);onData(raw.tasks||[],{timezone:raw.timezone,generatedAt:raw.generatedAt})}catch(e){onError('Couldn’t load the board data. '+e.message);onData([],{})}return ()=>{}},
-  save(){return Promise.reject(Error('readonly'))}
-};
-
-async function pickStore(){
-  if(window.TASKBOARD_STORE){try{if(await window.TASKBOARD_STORE.init()!==false)return [window.TASKBOARD_STORE,true]}catch{}}
-  if(await claudeStore.init())return [claudeStore,true];
-  return [readonlyStore,false];
+// Choose a provider once. A failed connection must never change the data source.
+function pickStore(){
+  const mode=$('board-data').dataset?.store||'auto';
+  if(mode==='snapshot')return null;
+  if(mode==='custom'||(mode==='auto'&&window.TASKBOARD_STORE)){
+    if(!window.TASKBOARD_STORE)throw Error('Missing custom store');
+    return window.TASKBOARD_STORE;
+  }
+  if(mode==='claude'||(mode==='auto'&&window.claude))return claudeStore;
+  if(mode==='auto')return null;
+  throw Error('Unknown board storage mode');
 }
 
-async function saveTask(t,expected){
-  if(saving)return false;saving=true;$('saveBtn').disabled=true;
+async function saveTask(t,expected,session){
+  if(saving||!canWrite)return false;
+  const report=msg=>{
+    if(session&&session===editing)editorError(msg);
+    else error(msg);
+  };
+  saving=true;$('saveBtn').disabled=true;
   try{await store.save(t,expected);error('');return true}
   catch(e){
-    if(e.message==='conflict')error('Not saved: this item was updated by the AI or in another window. Check the latest version and try again.');
-    else if(e&&e.code==='invalid_argument'){canWrite=false;error('This view can’t save changes (showing it as read-only).');render()}
-    else if(e&&e.code==='quota_exceeded')error('Not saved: the storage limit has been reached.');
-    else error('Couldn’t save. '+(e.code||e.message||''));
+    if(e?.message==='conflict')report('Not saved: this item was updated by the AI or in another window. Check the latest version and try again.');
+    else if(e&&e.code==='invalid_argument'){writeBlocked=true;report('This view can’t save changes (showing it as read-only).');render()}
+    else if(e&&e.code==='quota_exceeded')report('Not saved: the storage limit has been reached.');
+    else report('Couldn’t save. '+(e?.code||e?.message||''));
     return false;
-  }finally{saving=false;$('saveBtn').disabled=false}
+  }finally{saving=false;$('saveBtn').disabled=!canWrite}
 }
 
 /* ---- Rendering ---- */
 function render(){
+  const safe=store?.atomicSave===true&&typeof store.save==='function';
+  canWrite=loaded&&!syncIssue&&!writeBlocked&&safe;
   $('add').hidden=!canWrite;
+  $('saveBtn').disabled=saving||!canWrite;
+  $('modeLabel').textContent=loaded&&store&&!safe?'● Read-only · atomic saves unavailable':'● Read-only';
+  $('modeLabel').hidden=canWrite||(!loaded&&!syncIssue);
+  for(const id of ['syncError','editSyncError']){
+    $(id).textContent=syncIssue;
+    $(id).hidden=!syncIssue;
+  }
+  $('filters').textContent='';
+  $('cards').textContent='';
+  if(!loaded){
+    $('cards').append(text('div',syncIssue?'Tasks unavailable.':'Loading tasks…','empty'));
+    return;
+  }
   if(!['active','done','all'].includes(filter)&&!count(filter))filter='active';
-  $('filters').replaceChildren();
   for(const id of ['active','decision','working','queued','waiting','blocked','done','cancelled','all']){if(!['active','done','all'].includes(id)&&!count(id))continue;const b=text('button','');b.setAttribute('aria-pressed',filter===id);b.append(text('span',filterLabels[id]),text('b',count(id)));b.onclick=()=>{filter=id;render()};$('filters').append(b)}
   const visible=tasks.filter(t=>match(t,filter)).sort((a,b)=>order.indexOf(eff(a))-order.indexOf(eff(b))||String(a.due||'9').localeCompare(String(b.due||'9')));
-  $('cards').replaceChildren();
   for(const t of visible){
     const a=text('article','','task '+eff(t)),top=text('div','','task-top');
     top.append(text('span',t.reviewState==='pending'?'Done, awaiting review':labels[t.status],'badge '+eff(t)));
@@ -132,29 +190,99 @@ function render(){
     if(t.reviewState!=='confirmed'&&canWrite){const b=text('button','Edit','edit');b.onclick=()=>edit(t);a.append(b)}
     $('cards').append(a);
   }
-  if(!visible.length)$('cards').append(text('div',tasks.length?'No items with this status.':'No items.','empty'));
+  if(!visible.length&&!syncIssue&&!skipped)$('cards').append(text('div',tasks.length?'No items with this status.':'No items.','empty'));
 }
 function setNotice(){
   $('notice').textContent=meta.generatedAt?'Last updated '+fmt(meta.generatedAt):'';
   $('notice').hidden=!meta.generatedAt;
-  if(skipped)error(skipped+' item(s) with an invalid format are not shown.');
+  $('dataError').textContent=skipped?skipped+' item(s) with invalid data or duplicate IDs are hidden.':'';
+  $('dataError').hidden=!skipped;
 }
 
 /* ---- Edit form (in-page dialog) ---- */
 let editing=null;
-function edit(t){editing=t||null;const f=$('form');f.reset();for(const k of ['id','title','status','next','detail','owner','waitingOn','due'])f.elements[k].value=t?.[k]||(k==='status'?'queued':'');f.elements.pending.checked=t?.reviewState==='pending';$('editorTitle').textContent=t?'Edit item':'Add item';$('editor').hidden=false;f.elements.title.focus()}
+function editorError(msg){$('editError').textContent=msg;$('editError').hidden=!msg}
+function setEditorBusy(busy){
+  $('fields').disabled=busy;
+  $('cancel').textContent=busy?'Close':'Cancel';
+}
+function edit(t){
+  if(!canWrite)return;
+  // Reuse the ID if the user retries a create after an uncertain response.
+  editing={task:t||null,id:t?.id||'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7)};
+  setEditorBusy(false);
+  editorError('');
+  const f=$('form');
+  f.reset();
+  for(const k of ['id','title','status','next','detail','owner','waitingOn','due']){
+    f.elements[k].value=t?.[k]||(k==='status'?'queued':'');
+  }
+  f.elements.pending.checked=t?.reviewState==='pending';
+  $('editorTitle').textContent=t?'Edit item':'Add item';
+  $('editor').hidden=false;
+  f.elements.title.focus();
+}
 function closeEditor(){$('editor').hidden=true;editing=null}
-$('form').onsubmit=async e=>{e.preventDefault();const f=e.target,cur=editing;if(cur?.reviewState==='confirmed')return;const ts=nowIso();
-  let t;try{t=clean({...(cur||{sources:[],revision:0}),id:cur?cur.id:'task-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),title:f.elements.title.value.trim(),status:f.elements.pending.checked?'done':f.elements.status.value,reviewState:f.elements.pending.checked?'pending':'none',next:f.elements.next.value.trim(),detail:f.elements.detail.value,owner:f.elements.owner.value.trim()||null,waitingOn:f.elements.waitingOn.value.trim()||null,due:f.elements.due.value.trim()||null,updatedAt:ts,changedBy:'owner-page',changedAt:ts,demo:cur?.demo||false})}catch(err){error('Couldn’t save. '+err.message);return}
-  if(await saveTask(t,cur?cur.revision:0))closeEditor()};
+$('form').onsubmit=async e=>{e.preventDefault();if(!editing||saving||!canWrite)return;
+  const f=e.target,session=editing,cur=session.task;
+  if(cur?.reviewState==='confirmed')return;
+  const ts=nowIso();
+  let t;
+  try{
+    const fields=f.elements;
+    const pending=fields.pending.checked;
+    t=clean({
+      ...(cur||{sources:[]}),id:session.id,
+      title:fields.title.value.trim(),next:fields.next.value.trim(),
+      status:pending?'done':fields.status.value,reviewState:pending?'pending':'none',
+      detail:fields.detail.value,owner:fields.owner.value.trim()||null,
+      waitingOn:fields.waitingOn.value.trim()||null,due:fields.due.value.trim()||null,
+      updatedAt:ts,changedBy:'owner-page',changedAt:ts
+    },!cur);
+  }catch(err){editorError('Couldn’t save. '+err.message);return}
+  editorError('');
+  setEditorBusy(true);
+  const saved=await saveTask(t,cur?cur.revision:0,session);
+  // A late result belongs only to the editor that submitted it.
+  if(session!==editing)return;
+  setEditorBusy(false);
+  if(saved)closeEditor();
+};
 $('cancel').onclick=closeEditor;$('add').onclick=()=>edit();
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('editor').hidden)closeEditor()});
 
 /* ---- Startup ---- */
 render();
 (async()=>{
-  [store,canWrite]=await pickStore();
-  if(!canWrite){$('modeLabel').textContent='● Read-only';$('modeLabel').hidden=false}
-  store.subscribe((list,m)=>{meta=m||{};TZ=meta.timezone&&validTz(meta.timezone)?meta.timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');tasks=cleanAll(list);setNotice();render()},msg=>error(msg));
+  let timer;
+  function offline(message){
+    clearTimeout(timer);
+    syncIssue=message+(loaded?' Showing the last loaded data.':'');
+    render();
+  }
+  function receive(list,m){
+    if(!Array.isArray(list)){offline('Invalid board data.');return}
+    clearTimeout(timer);
+    meta=m||{};
+    TZ=meta.timezone&&validTz(meta.timezone)?meta.timezone:(Intl.DateTimeFormat().resolvedOptions().timeZone||'UTC');
+    tasks=cleanAll(list);
+    loaded=true;
+    syncIssue='';
+    setNotice();
+    render();
+  }
+  try{
+    store=pickStore();
+    if(store===null){
+      const snapshot=JSON.parse($('board-data').textContent);
+      receive(snapshot.tasks,snapshot);
+      return;
+    }
+    timer=setTimeout(()=>offline('Still waiting for the database connection.'),10000);
+    if(await store.init()===false){offline('Database connection unavailable.');return}
+    await store.subscribe(receive,msg=>{if(msg)offline('Connection lost. Check the database and reload.')});
+  }catch{
+    offline(store===null?'Board data unavailable.':'Database connection unavailable.');
+  }
 })();
 </script></body></html>

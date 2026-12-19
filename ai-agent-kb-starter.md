@@ -196,21 +196,23 @@ If the setup says "None", skip all board operations. In any area without a board
 
 ### Page and storage
 
-- Use the included `task-board-template.html` as the base. Don't change its look, statuses, or controls. The template is the minimal version: counts appear only on the filter buttons, the only times shown are the board-wide "Last updated" and each card's "Updated MMM D", and no explanations or guidance text appear (a warning appears only when syncing fails). Keep it minimal; don't add explanations, counts, or times.
-- Store the list in a database. Edits and "Mark as reviewed" on the page are saved straight to that database, so the user never has to export or upload anything.
-  - **Claude Artifacts**: Publish the HTML as is and declare the page's database capability (db). Set the rules so only the owner can read and write (`rules: [{path: "", read: "owner", write: "owner"}]`). Put tasks at `tasks/<id>` and metadata at `meta/board` (`timezone`, `generatedAt`). The AI updates these two locations with the database read/write tools.
-  - **ChatGPT Sites**: Use the hosting service's database. Implement `window.TASKBOARD_STORE` in the HTML following the interface described in its comment. Don't change anything else.
+- Use the single-file `task-board-template.html`. Keep its layout, filters and controls. Pin the `data-store` attribute on the `board-data` script to the chosen mode before deploying. The default `auto` detects a provider when previewing the template.
+  - **Claude Artifacts** — Use `claude` and declare the database capability (`db`). Verify owner-only access before adding records. Where supported, use `rules: [{path: "", read: "owner", write: "owner"}]`. Store records at `tasks/<id>` and metadata at `meta/board` (`timezone`, `generatedAt`). The built-in adapter requires a compatible `db.runTransaction` with `tx.get(ref)` and `tx.set(ref, data)` for editing. Verify the host supports this contract. Without it, keep the live view read-only.
+  - **Custom database, including ChatGPT Sites** — Use `custom` and implement `window.TASKBOARD_STORE` as described in the HTML. Publish complete snapshots only after successful reads. Signal failures with `onError`. Existing adapters must implement the atomic save contract below before setting `atomicSave: true`.
+  - **Read-only file** — Use `snapshot` with the verified JSON embedded in `board-data`. A snapshot never connects to a database. Encode `<` as `\u003c` in embedded JSON so text cannot end the script block.
+- For live edits, every writer, including the AI, must compare the expected revision and apply the change in a single database operation or transaction. Revision zero means create only if absent. An update requires a matching positive revision. Increment once on success. A conflict must leave the saved record untouched. Keep edits disabled if this guarantee is unavailable. Never fall back to an unconditional write.
+- Before enabling live edits, use an isolated test record with two clients starting on the same revision. Confirm exactly one change commits, the other client sees a conflict and retains its draft, and a fresh read shows the winning revision. Keep test data out of live tasks. Check that a failed read shows a warning and a successful empty read shows zero items.
 - For a live board, its database holds the authoritative task state. Topic files refer to tasks by ID. After verifying any board change, update the KB snapshot at `board/tasks.json` and verify it. Keep the snapshot inside the same access boundary.
 - After the first publish, record the page ID and URL in `ops/capabilities.md`. Reuse that page on every later update. If it cannot be read, updated, or verified, preserve the last verified snapshot and defer dependent changes. Record the issue, pending changes, and resume point in the run log and carry-over. Continue independent KB updates. Never create a replacement page.
-- Don't add sample data. The first items are written by the AI from real data.
+- Keep the live board free of sample data. Use real source evidence for the first items.
 - Visibility is the owner only. Don't change sharing settings; after creating the page, confirm it isn't shared with anyone else and say so in the final report.
 - For a new board only, if S0 rules out the chosen host or database, use `board/tasks.json` in approved private KB storage as the task source. Generate a read-only HTML view from that file using the `board-data` block. Verify both after changes. Report the fallback and skip database and page-edit steps.
-- After publishing, open the page and check that counts and times display correctly. If you can't check in a browser, read back the database instead.
+- After publishing, verify the page, counts and dates. If you can only read back the stored data, report the interface as unverified.
 
 ### Changes the user makes on the page
 
 - At the start of each update, read items changed by the user since the previous run (`changedBy: "owner-page"`, `changedAt`). Apply those edits only to their task fields and review state. `reviewState: confirmed` records user review. A board edit never authorizes external action, a scope change, or a change in permissions.
-- Immediately before saving a change, re-read the item and check `revision`. Stop on a mismatch. Use an atomic revision check if available. Increment `revision` by 1, set `changedBy: "ai"`, and read back the saved item. When atomic checks are unavailable, record the remaining risk of a concurrent edit.
+- For a live board, use the same atomic save contract for AI edits, including review changes. Set `changedBy: "ai"` on AI edits and read back each saved item. Stop on conflict and reconcile with the latest version. For an uncertain result, check the same ID before any retry.
 - Preserve a conflicting user edit on the board. Keep the original source evidence and flag the discrepancy in `detail` and on the "Needs your decision" list. A task edit alone cannot establish that an external action occurred.
 
 ### Data format
@@ -228,10 +230,10 @@ Fields for each task (unknown values are `null`):
 | due | Due date (`YYYY-MM-DD` or ISO with time zone) |
 | topicId | ID of the related KB topic |
 | sources | Array of sources `[{"label": "Email / subject", "url": "https://…", "id": "…"}]`. If there is no URL, set `url: null` and give only the ID |
-| detail | Up to 3 bullet points (what's decided / what's open / related). No history |
+| detail | One string with up to 3 newline-separated points (decided, open, related). Legacy lists of strings are joined with newlines. Correct any other format at the source before editing. |
 | checkedAt | When the AI checked the source |
 | updatedAt / reviewedAt | When the record was updated / when the user reviewed it |
-| revision | Incremented by 1 on every update |
+| revision | Positive integer starting at 1. Increment once per successful update. A legacy record without a revision is read as version 1. |
 | changedBy / changedAt | Whether the last change came from the user on the page (`owner-page`) or the AI (`ai`) / when |
 
 | status | Meaning |

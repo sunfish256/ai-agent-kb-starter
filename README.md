@@ -28,6 +28,12 @@ The [five lookup checks](ai-agent-kb-starter.md#lookup-checks) cover missed item
 
 What you can build depends on your AI, your plan, the connectors available to you (mail, chat, storage, etc.), and whether scheduled runs are supported. A new build starts with a capability check. An upgrade starts with your current index and permissions. The agent records any gaps and continues work it can verify independently.
 
+## Task board storage
+
+Choose one storage mode in [the board instructions](ai-agent-kb-starter.md#page-and-storage). Live editing requires an atomic revision check at the database. Existing custom adapters stay read-only until they implement and verify this check and declare `atomicSave: true`. A failed connection shows a warning and pauses edits. An embedded snapshot is always read-only.
+
+To run the [offline regression tests](tests/task-board.test.cjs) from the repository root, use `node --test tests/task-board.test.cjs` with Node.js 20 or later. The tests use simulated storage and a minimal DOM. Test the actual adapter with two clients before enabling edits.
+
 ## Design principles
 
 - Read-only access to sources. Only the KB and the optional board receive content updates
